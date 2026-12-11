@@ -33,7 +33,8 @@ export async function GET(request: Request): Promise<NextResponse> {
        from public.codes
        where booth_id = $1
          and status in ('claimed', 'in_session')
-       order by generated_at desc
+         and claimed_at > now() - interval '15 minutes'
+       order by claimed_at desc
        limit 1`,
       [boothId],
     );
