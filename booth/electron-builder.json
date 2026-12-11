@@ -1,0 +1,14 @@
+{
+  "appId": "io.lunaro.gate",
+  "productName": "Lunaro Gate",
+  "directories": { "output": "release/" },
+  "files": ["dist/**/*", "package.json"],
+  "extraResources": [{ "from": ".env.example", "to": ".env.example" }],
+  "win": { "target": "nsis" },
+  "nsis": {
+    "oneClick": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true
+  }
+}

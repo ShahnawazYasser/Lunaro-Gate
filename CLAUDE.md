@@ -26,12 +26,16 @@ Backed by **Neon Postgres**. Booth polls Vercel API routes every 2s during activ
 - Code expiry moved from Vercel Cron to an hourly GitHub Actions workflow (`.github/workflows/expire-codes.yml`) — Vercel Hobby plan only allows daily cron
 - Typecheck/lint scripts, ESLint config, CI workflow, standalone output for Vercel deploy
 
-### Not started
-- **Booth Electron app** (`booth/` workspace doesn't exist yet)
+### Built (`booth/`) — typechecks + builds, NOT yet tested on real hardware
+- Electron main: env loader (.env searched in userData, exe dir, app path, cwd), DSLRBooth client, gate API client, IPC handlers (`src/common/ipc.ts` is the contract), kiosk window mgmt
+- Renderer: IdleScreen + keypad, session state machine (BOOTING/IDLE/VALIDATING/UNLOCKING/STARTING/SESSION_ACTIVE/FINISHING/RECOVERY), usePolling, crash recovery on boot (resumes in-flight code *before* locking)
+- `electron-builder.json` (NSIS). Build installer on Windows: `cd booth && npm run package:win`
+- `web/api/codes/in-flight` now ignores codes claimed >15 min ago (stale `claimed` rows never expire)
 
 **Next steps (in order):**
-1. Scaffold the `booth/` Electron app per `LUNARO_GATE_SPEC.md`
-2. Wire booth polling + DSLRBooth `/api/start`, `/api/print`, lockscreen calls (see `dslrbooth-api` skill)
+1. On Windows booth laptop: `npm install`, create `booth/.env`, run `npm run dev`, then full end-to-end test with real DSLRBooth (see `docs/CLAUDE_CODE_PROMPTS.md` Prompt 12 checklist)
+2. Resolve the Known Open Items below (alwaysOnTop vs DSLRBooth, minimize from kiosk, auto-print behavior)
+3. `npm run package:win`, install, configure autostart (SETUP_GUIDE Step 8)
 
 ---
 
